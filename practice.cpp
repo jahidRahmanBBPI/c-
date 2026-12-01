@@ -6,7 +6,7 @@ public:
         cout << "Card Inserted"<<endl;
     }
     virtual void withdraw() = 0;
-    //virtual void deposit() = 0;
+    virtual void deposit() = 0;
     virtual void checkBalance() = 0;
 };
 
@@ -37,6 +37,15 @@ public:
         }
     }
 
+    void deposit() override {
+        double amount;
+        cout<<"Enter Deposit Amount: "<<endl;
+        cin >> amount;
+        if(amount > 0){
+            cout << "Transaction successful" << endl;
+            Balance += amount;
+        }
+    }
     void checkBalance() override {
         cout<<"Name: "<< acc_name << endl;
         cout << "Current Balance: " << Balance << endl;
